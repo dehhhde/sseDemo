@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sse-agent-demo
+
+# Agent 配置
+agent:
+  run:
+    # 单个任务默认超时时间（毫秒）
+    default-timeout: 180000  # 3分钟
+    # 断线宽限期（毫秒）
+    disconnect-grace-period: 30000  # 30秒
+
+# SSE 配置
+sse:
+  heartbeat:
+    # 心跳间隔（毫秒）
+    interval: 15000  # 15秒
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.example.sse: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+      base-path: /actuator
+  metrics:
+    export:
+      prometheus:
+        enabled: true
